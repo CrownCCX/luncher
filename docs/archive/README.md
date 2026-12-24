@@ -7,6 +7,7 @@ one removed feature's final drawables. Nothing here is part of the build.
 |---|---|
 | `launch-screen/res/` | The removed launch screen's drawables, to copy back into the app ([below](#bringing-it-back)): `drawable/launch_screen_art.xml` (the drawing, a 960×540 dp vector drawable), `drawable-v23/launch_screen.xml` (it centred on the home screen's colour), `drawable/launch_screen.xml` (API 22: it stretched over the window). |
 | `launch-screen/previews/` | The launch screen as Robolectric drew it, at 1080p and on a 4:3 screen: the former screenshot tests' reference images. |
+| [`weather.md`](weather.md) | A weather widget, considered and not built: what it would need, and why it waits for a separate build. |
 
 ## Screen layouts on nine TV screens
 
