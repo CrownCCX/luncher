@@ -148,6 +148,10 @@ private fun accent(accent: AccentColor): Int = when (accent) {
     AccentColor.GREEN -> R.string.settings_appearance_green
     AccentColor.AMBER -> R.string.settings_appearance_amber
     AccentColor.GRAY -> R.string.settings_appearance_gray
+    AccentColor.INDIGO -> R.string.settings_appearance_indigo
+    AccentColor.CYAN -> R.string.settings_appearance_cyan
+    AccentColor.LIME -> R.string.settings_appearance_lime
+    AccentColor.BROWN -> R.string.settings_appearance_brown
 }
 
 private fun mode(mode: ThemeMode): Int = when (mode) {
