@@ -97,6 +97,8 @@ sealed interface AppearanceOption<T> : Option<Appearance, AppearanceContext, T> 
         override fun set(model: Appearance, value: com.luncher.domain.appearance.ClockSize) =
             model.copy(topBar = model.topBar.copy(clockSize = value))
         override fun appliesTo(model: Appearance, context: AppearanceContext) = model.topBar.showTime || model.topBar.showDate
+    }
+
     /** How the time's letters are drawn. */
     data object TimeStyle : AppearanceOption<com.luncher.domain.appearance.TextStyle> {
         override val values: List<com.luncher.domain.appearance.TextStyle> = com.luncher.domain.appearance.TextStyle.entries
