@@ -9,7 +9,12 @@ package com.luncher.domain.apps
  */
 interface InstalledApps {
 
-    /** Apps with a TV launcher entry (`MAIN` + `LEANBACK_LAUNCHER`), in no particular order. */
+    /**
+     * Apps with a launcher entry, in no particular order: those with a TV launcher entry
+     * (`MAIN` + `LEANBACK_LAUNCHER`) first, then apps that only have a phone launcher entry
+     * (`MAIN` + `LAUNCHER`), so sideloaded and mobile apps show too. A package with both lists
+     * only its TV entry.
+     */
     fun tvApps(): List<InstalledApp>
 
     /**

@@ -51,8 +51,14 @@ class PackageManagerInstalledApps(context: Context) : InstalledApps {
         main.postDelayed(tellListeners, SETTLE_MILLIS)
     }
 
-    override fun tvApps(): List<InstalledApp> =
-        packageManager.queryIntentActivities(TV_LAUNCHER_INTENT, 0).map {
+    override fun tvApps(): List<InstalledApp> {
+        val tv = query(TV_LAUNCHER_INTENT)
+        val tvPackages = tv.mapTo(mutableSetOf()) { it.launchable.packageName }
+        return tv + query(LAUNCHER_INTENT).filter { it.launchable.packageName !in tvPackages }
+    }
+
+    private fun query(intent: Intent): List<InstalledApp> =
+        packageManager.queryIntentActivities(intent, 0).map {
             val activity = it.activityInfo
             InstalledApp(
                 LaunchableApp(activity.packageName, activity.name),
@@ -81,6 +87,10 @@ class PackageManagerInstalledApps(context: Context) : InstalledApps {
 
         val TV_LAUNCHER_INTENT: Intent =
             Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
+
+        /** Phones' and sideloaded apps' entry, for apps with no TV entry of their own. */
+        val LAUNCHER_INTENT: Intent =
+            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
     }
 }
 
