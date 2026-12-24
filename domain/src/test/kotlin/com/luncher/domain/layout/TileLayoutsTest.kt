@@ -56,6 +56,21 @@ class TileLayoutsTest {
     }
 
     @Test
+    fun `a chosen number of columns sizes the tiles to it`() {
+        val tiles = TileLayouts(topLeft.copy(columns = 3), pixelsPerDp = 1f).tiles(tileCount = 7, width, height)
+
+        assertEquals(0, tiles.slot(3))   // the fourth starts the second row
+        assertEquals(272, tiles.tileWidth)   // (864 - 2 * 24) / 3
+    }
+
+    @Test
+    fun `zero columns lets the tile width pick, as without the option`() {
+        val tiles = TileLayouts(topLeft.copy(columns = 0), pixelsPerDp = 1f).tiles(tileCount = 7, width, height)
+
+        assertEquals(8, tiles.slot(4))
+    }
+
+    @Test
     fun `pixels follow the density`() {
         val layouts = TileLayouts(topLeft, pixelsPerDp = 2f)
 

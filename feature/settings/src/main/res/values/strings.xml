@@ -26,6 +26,8 @@
     <!-- An option: where the rows of app tiles go in the height of the home screen, below the top
          bar. Its values are Top, Center and Bottom. -->
     <string name="settings_appearance_vertical_alignment">Vertical alignment</string>
+    <string name="settings_appearance_columns">Columns</string>
+    <string name="settings_appearance_columns_auto">Automatic</string>
     <!-- Its values. -->
     <string name="settings_appearance_top">Top</string>
     <string name="settings_appearance_bottom">Bottom</string>

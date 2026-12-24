@@ -19,6 +19,7 @@ class AppearanceOptionsTest {
         assertEquals(listOf(false, false, false, true), catalog.groups.map { it.editedApart })
         assertEquals(
             listOf(
+                AppearanceOption.Columns,
                 AppearanceOption.VerticalAlignment,
                 AppearanceOption.HorizontalAlignment,
                 AppearanceOption.FullBottomRow,

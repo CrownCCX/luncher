@@ -30,6 +30,7 @@ fun appearanceOptions(): AppearanceOptions =
             AppearanceGroup(
                 AppearanceTopic.TILES,
                 listOf(
+                    AppearanceOption.Columns,
                     AppearanceOption.VerticalAlignment,
                     AppearanceOption.HorizontalAlignment,
                     AppearanceOption.FullBottomRow,
