@@ -84,15 +84,28 @@ internal class ClockView(context: Context, attrs: AttributeSet?) : ViewGroup(con
             ClockSize.SMALL -> SMALL_DATE_SP
             ClockSize.NORMAL -> NORMAL_DATE_SP
             ClockSize.LARGE -> LARGE_DATE_SP
+        }
+
     /** How the time's letters are drawn. */
     var timeStyle: TextStyle = TextStyle.NORMAL
+        set(value) {
+            if (field == value) return
+            field = value
             time.typeface = value.typeface
             time.requestLayout()
+        }
+
     /** How the date's letters are drawn. */
     var dateStyle: TextStyle = TextStyle.NORMAL
+        set(value) {
+            if (field == value) return
+            field = value
             date.typeface = value.typeface
             date.requestLayout()
+        }
+
     private val TextStyle.typeface: Typeface
+        get() = when (this) {
             TextStyle.NORMAL -> Typeface.DEFAULT
             TextStyle.BOLD -> Typeface.DEFAULT_BOLD
             TextStyle.LIGHT -> Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)

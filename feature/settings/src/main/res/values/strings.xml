@@ -65,7 +65,6 @@
     <string name="settings_appearance_time">Time</string>
     <string name="settings_appearance_clock_size">Size</string>
     <string name="settings_appearance_small">Small</string>
-    <string name="settings_appearance_normal">Normal</string>
     <string name="settings_appearance_large">Large</string>
     <string name="settings_appearance_time_style">Time style</string>
     <string name="settings_appearance_date_style">Date style</string>
