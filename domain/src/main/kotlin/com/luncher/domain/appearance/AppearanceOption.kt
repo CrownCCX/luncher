@@ -97,6 +97,22 @@ sealed interface AppearanceOption<T> : Option<Appearance, AppearanceContext, T> 
         override fun set(model: Appearance, value: com.luncher.domain.appearance.ClockSize) =
             model.copy(topBar = model.topBar.copy(clockSize = value))
         override fun appliesTo(model: Appearance, context: AppearanceContext) = model.topBar.showTime || model.topBar.showDate
+    /** How the time's letters are drawn. */
+    data object TimeStyle : AppearanceOption<com.luncher.domain.appearance.TextStyle> {
+        override val values: List<com.luncher.domain.appearance.TextStyle> = com.luncher.domain.appearance.TextStyle.entries
+        override fun get(model: Appearance) = model.topBar.timeStyle
+        override fun set(model: Appearance, value: com.luncher.domain.appearance.TextStyle) =
+            model.copy(topBar = model.topBar.copy(timeStyle = value))
+        override fun appliesTo(model: Appearance, context: AppearanceContext) = model.topBar.showTime
+    }
+
+    /** How the date's letters are drawn. */
+    data object DateStyle : AppearanceOption<com.luncher.domain.appearance.TextStyle> {
+        override val values: List<com.luncher.domain.appearance.TextStyle> = com.luncher.domain.appearance.TextStyle.entries
+        override fun get(model: Appearance) = model.topBar.dateStyle
+        override fun set(model: Appearance, value: com.luncher.domain.appearance.TextStyle) =
+            model.copy(topBar = model.topBar.copy(dateStyle = value))
+        override fun appliesTo(model: Appearance, context: AppearanceContext) = model.topBar.showDate
     }
 
     /** Whether the top bar shows the time. */

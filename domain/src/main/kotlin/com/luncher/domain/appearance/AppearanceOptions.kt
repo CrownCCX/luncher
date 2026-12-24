@@ -43,6 +43,8 @@ fun appearanceOptions(): AppearanceOptions =
                 AppearanceTopic.TOP_BAR,
                 listOf(
                     AppearanceOption.ClockSize,
+                    AppearanceOption.TimeStyle,
+                    AppearanceOption.DateStyle,
                     AppearanceOption.ShowTime,
                     AppearanceOption.ShowDate,
                     AppearanceOption.ClockSide,

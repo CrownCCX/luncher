@@ -63,6 +63,9 @@
     <string name="settings_appearance_small">Small</string>
     <string name="settings_appearance_normal">Normal</string>
     <string name="settings_appearance_large">Large</string>
+    <string name="settings_appearance_time_style">Time style</string>
+    <string name="settings_appearance_date_style">Date style</string>
+    <string name="settings_appearance_bold">Bold</string>
     <!-- An option: whether the top bar shows the date. -->
     <string name="settings_appearance_date">Date</string>
     <!-- Values of the two options above. -->

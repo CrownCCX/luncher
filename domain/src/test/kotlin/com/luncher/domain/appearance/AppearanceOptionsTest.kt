@@ -31,6 +31,7 @@ class AppearanceOptionsTest {
         )
         assertEquals(
             listOf(AppearanceOption.ClockSize, AppearanceOption.ShowTime, AppearanceOption.ShowDate, AppearanceOption.ClockSide, AppearanceOption.TimeSide),
+            listOf(AppearanceOption.TimeStyle, AppearanceOption.DateStyle, AppearanceOption.ShowTime, AppearanceOption.ShowDate, AppearanceOption.ClockSide, AppearanceOption.TimeSide),
             catalog.groups[1].options,
         )
     }

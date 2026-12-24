@@ -1,12 +1,14 @@
 package com.luncher.launcher.home
 
 import android.content.Context
+import android.graphics.Typeface
 import android.text.format.DateFormat
 import android.util.AttributeSet
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.luncher.domain.appearance.ClockSize
+import com.luncher.domain.appearance.TextStyle
 import com.luncher.domain.clock.Clock
 import com.luncher.domain.clock.ClockReading
 import com.luncher.domain.layout.TopBarItem
@@ -82,6 +84,18 @@ internal class ClockView(context: Context, attrs: AttributeSet?) : ViewGroup(con
             ClockSize.SMALL -> SMALL_DATE_SP
             ClockSize.NORMAL -> NORMAL_DATE_SP
             ClockSize.LARGE -> LARGE_DATE_SP
+    /** How the time's letters are drawn. */
+    var timeStyle: TextStyle = TextStyle.NORMAL
+            time.typeface = value.typeface
+            time.requestLayout()
+    /** How the date's letters are drawn. */
+    var dateStyle: TextStyle = TextStyle.NORMAL
+            date.typeface = value.typeface
+            date.requestLayout()
+    private val TextStyle.typeface: Typeface
+            TextStyle.NORMAL -> Typeface.DEFAULT
+            TextStyle.BOLD -> Typeface.DEFAULT_BOLD
+            TextStyle.LIGHT -> Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
         }
 
     /**

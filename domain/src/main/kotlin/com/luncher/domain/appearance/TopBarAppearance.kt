@@ -15,4 +15,8 @@ data class TopBarAppearance(
     val showDate: Boolean = true,
     /** How large the time and the date are. */
     val clockSize: ClockSize = ClockSize.NORMAL,
+    /** How the time's letters are drawn. */
+    val timeStyle: TextStyle = TextStyle.NORMAL,
+    /** How the date's letters are drawn. */
+    val dateStyle: TextStyle = TextStyle.NORMAL,
 )
