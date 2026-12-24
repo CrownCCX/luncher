@@ -29,6 +29,8 @@ import com.luncher.domain.apps.PreparedTileImages
 import com.luncher.domain.apps.PreparedTiles
 import com.luncher.domain.clock.Clock
 import com.luncher.domain.clock.FakeClock
+import com.luncher.domain.settings.BackSettings
+import com.luncher.domain.settings.FakeBackSettings
 import com.luncher.domain.jobs.ManualJobs
 import com.luncher.domain.pictures.FakePictureImages
 import com.luncher.domain.pictures.FakePreparedPictures
@@ -84,6 +86,7 @@ open class TestHomeGraph(context: Context) : HomeGraph {
     override val appInfoScreen: AppInfoScreen = FakeAppInfoScreen()
     override val clock: Clock = FakeClock()
     override val appearanceSettings: AppearanceSettings = FakeAppearanceSettings(Appearance(topLeftTiles))
+    override val backSettings: BackSettings = FakeBackSettings()
 
     /** How [wallpaper] draws a picture; the screenshots give the real drawing. */
     open val pictureImages: PictureImages<Bitmap> = FakePictureImages(::wallpaper)

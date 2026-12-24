@@ -23,6 +23,13 @@
             android:launchMode="singleTop"
             android:theme="@style/Theme.Luncher.Settings" />
 
+        <!-- The settings panel's Behavior list, in the panel's place. -->
+        <activity
+            android:name=".BehaviorActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Luncher.Settings.Panel" />
+
         <!-- The settings panel's list of apps to hide or show, in the panel's place. -->
         <activity
             android:name=".HideAppsActivity"

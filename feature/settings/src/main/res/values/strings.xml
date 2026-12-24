@@ -6,6 +6,8 @@
     <string name="settings_title">Settings</string>
     <!-- The entry that opens the list of apps to hide or show, and that list's title. -->
     <string name="settings_hide_apps">Hide apps</string>
+    <string name="settings_behavior">Behavior</string>
+    <string name="settings_minimize_on_back">Minimize on Back</string>
     <!-- After an app's name in that list, while the app is hidden. -->
     <string name="settings_hidden">Hidden</string>
     <!-- In that list, below the real name of an app the user renamed on the home screen, in

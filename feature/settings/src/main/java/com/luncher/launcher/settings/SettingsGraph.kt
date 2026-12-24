@@ -17,6 +17,7 @@ import com.luncher.domain.pictures.PreparedPictures
 import com.luncher.domain.pictures.PictureImport
 import com.luncher.domain.pictures.Pictures
 import com.luncher.domain.pictures.ReceivedPictures
+import com.luncher.domain.settings.BackSettings
 import com.luncher.domain.wallpaper.Wallpaper
 
 /**
@@ -39,6 +40,9 @@ interface SettingsGraph {
 
     /** The home screen's appearance; also the wallpaper, which a picture of the library is made or stops being. */
     val appearanceSettings: AppearanceSettings
+
+    /** Whether Back on the home screen sends it to the background, when nothing else uses Back. */
+    val backSettings: BackSettings
 
     /** The picture library: its screens, and the wallpaper's name in the appearance editor. */
     val pictures: Pictures

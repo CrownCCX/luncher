@@ -64,24 +64,27 @@ class SettingsActivity : Activity() {
     private fun label(entry: SettingsEntry): Int = when (entry) {
         SettingsEntry.HideApps -> R.string.settings_hide_apps
         SettingsEntry.Appearance -> R.string.settings_appearance
+        SettingsEntry.MinimizeOnBack -> R.string.settings_behavior
         SettingsEntry.SystemSettings -> R.string.settings_system
     }
 
     private fun icon(entry: SettingsEntry): Int = when (entry) {
         SettingsEntry.HideApps -> UiR.drawable.icon_eye_off
         SettingsEntry.Appearance -> UiR.drawable.icon_palette
+        SettingsEntry.MinimizeOnBack -> UiR.drawable.icon_chevron_back
         SettingsEntry.SystemSettings -> UiR.drawable.icon_tv
     }
 
     /** At the entry's end: a screen of Luncher's, or another app. */
     private fun end(entry: SettingsEntry): Int = when (entry) {
-        SettingsEntry.HideApps, SettingsEntry.Appearance -> UiR.drawable.icon_chevron
+        SettingsEntry.HideApps, SettingsEntry.Appearance, SettingsEntry.MinimizeOnBack -> UiR.drawable.icon_chevron
         SettingsEntry.SystemSettings -> UiR.drawable.icon_open
     }
 
     private fun open(entry: SettingsEntry) = when (entry) {
         SettingsEntry.HideApps -> openOwnPanel(Intent(this, HideAppsActivity::class.java))
         SettingsEntry.Appearance -> openOwnPanel(Intent(this, AppearanceActivity::class.java))
+        SettingsEntry.MinimizeOnBack -> openOwnPanel(Intent(this, BehaviorActivity::class.java))
         SettingsEntry.SystemSettings -> openSystemSettings()
     }
 

@@ -10,6 +10,7 @@ import com.luncher.domain.apps.AppInfoScreen
 import com.luncher.domain.apps.InstalledApps
 import com.luncher.domain.apps.PreparedTileImages
 import com.luncher.domain.clock.Clock
+import com.luncher.domain.settings.BackSettings
 import com.luncher.domain.wallpaper.Wallpaper
 
 /**
@@ -33,6 +34,9 @@ interface HomeGraph {
 
     val clock: Clock
     val appearanceSettings: AppearanceSettings
+
+    /** Whether Back on the home screen sends it to the background, when nothing else uses Back. */
+    val backSettings: BackSettings
 
     /** The wallpaper, kept drawn at the screen's size: one for the process. */
     val wallpaper: Wallpaper<Bitmap>

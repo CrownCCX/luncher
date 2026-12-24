@@ -32,6 +32,8 @@ import com.luncher.domain.pictures.Picture
 import com.luncher.domain.pictures.PicturePosition
 import com.luncher.domain.pictures.PictureStyle
 import com.luncher.domain.pictures.ReceivedPictures
+import com.luncher.domain.settings.BackSettings
+import com.luncher.domain.settings.FakeBackSettings
 import com.luncher.domain.wallpaper.DrawnWallpaper
 import com.luncher.domain.wallpaper.FakeStoredWallpaper
 import com.luncher.domain.wallpaper.FakeWallpaperFrost
@@ -54,6 +56,7 @@ open class TestSettingsGraph(
     /** An app's own image: a [sample] of its own colors, by its package. */
     override val appBanners = FakeAppImages { app, _, width, height -> sample(app.launchable.packageName, width, height) }
     override val appearanceSettings = FakeAppearanceSettings()
+    override val backSettings: BackSettings = FakeBackSettings()
     override val pictures get() = library
     override val pictureImport get() = library
 
