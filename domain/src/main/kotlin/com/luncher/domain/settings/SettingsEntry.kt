@@ -13,6 +13,9 @@ sealed interface SettingsEntry {
     /** Opens the editor of the home screen's appearance. */
     data object Appearance : SettingsEntry
 
+    /** Whether Back on the home screen sends it to the background ([BackSettings]). */
+    data object MinimizeOnBack : SettingsEntry
+
     /** Opens the device's own settings app. */
     data object SystemSettings : SettingsEntry
 }

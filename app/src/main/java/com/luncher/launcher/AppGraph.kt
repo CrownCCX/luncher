@@ -21,6 +21,7 @@ import com.luncher.domain.pictures.PictureImport
 import com.luncher.domain.pictures.Pictures
 import com.luncher.domain.pictures.PreparedPictures
 import com.luncher.domain.pictures.ReceivedPictures
+import com.luncher.domain.settings.BackSettings
 import com.luncher.domain.wallpaper.Wallpaper
 import com.luncher.launcher.appearance.PreferencesAppearanceSettings
 import com.luncher.launcher.apps.BannerImages
@@ -39,6 +40,7 @@ import com.luncher.launcher.pictures.FilePictureImages
 import com.luncher.launcher.pictures.FilesPictures
 import com.luncher.launcher.pictures.MediaFolderPictures
 import com.luncher.launcher.pictures.WorkingCopyImages
+import com.luncher.launcher.settings.PreferencesBackSettings
 import com.luncher.launcher.settings.SettingsGraph
 import com.luncher.launcher.wallpaper.BlurredWallpaperFrost
 import com.luncher.launcher.wallpaper.FileStoredWallpaper
@@ -93,6 +95,8 @@ open class AppGraph(context: Context) : HomeGraph, SettingsGraph {
     protected val outsideCalls: OutsideCalls by lazy { OutsideCalls() }
 
     override val clock: Clock by lazy { AndroidClock(appContext) }
+
+    override val backSettings: BackSettings by lazy { PreferencesBackSettings(appContext) }
 
     override val appearanceSettings: AppearanceSettings by lazy { PreferencesAppearanceSettings(appContext) }
 

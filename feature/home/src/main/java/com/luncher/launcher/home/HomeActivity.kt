@@ -25,6 +25,7 @@ import com.luncher.domain.apps.MAX_APP_NAME
 import com.luncher.domain.apps.appActions
 import com.luncher.domain.apps.appName
 import com.luncher.domain.apps.homeApps
+import com.luncher.domain.settings.BackSettings
 import com.luncher.launcher.settings.R as SettingsR
 import com.luncher.launcher.settings.SettingsActivity
 import com.luncher.launcher.settings.TileBannerActivity
@@ -57,6 +58,7 @@ class HomeActivity : Activity() {
     private val appInfoScreen by lazy { graph.appInfoScreen }
     private val clock by lazy { graph.clock }
     private val appearanceSettings by lazy { graph.appearanceSettings }
+    private val backSettings: BackSettings by lazy { graph.backSettings }
     private lateinit var topBar: TopBarView
     private lateinit var tiles: AppTilesView
     private lateinit var clockView: ClockView
@@ -140,13 +142,14 @@ class HomeActivity : Activity() {
             arrangements,
             onEnd = ::movingEnded,
         )
-        // A home activity must not finish on Back: Back only ends moving an app. From Android 16
+        // A home activity must not finish on Back: Back only ends moving an app, or, when the
+        // user turned it on ([BackSettings]), sends Luncher to the background. From Android 16
         // (API 36) on, Back no longer calls onBackPressed in apps targeting it, nor reaches them
         // as a key, and closes the activity unless a callback takes it; before that,
         // onBackPressed below does.
         if (Build.VERSION.SDK_INT >= 36) {
             onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) {
-                move.back()
+                back()
             }
         }
     }
@@ -433,12 +436,23 @@ class HomeActivity : Activity() {
         return true
     }
 
+    /** Back with nothing of the home screen's own to close. */
+    private fun back() {
+        if (move.active) {
+            move.back()
+        } else if (menu?.isShowing == true || renameDialog?.isShowing == true) {
+            // The menu and dialog take their own Back; reaching here means only the callback did.
+        } else if (backSettings.minimizeOnBack()) {
+            moveTaskToBack(true)
+        }
+    }
+
     // Back on Android 15 (API 35) and older; onCreate handles Android 16, which lint doesn't see.
     // Deprecated, but its replacements need AndroidX (OnBackPressedCallback) or API 33
     // (OnBackInvokedCallback). Doesn't call super, which would close the home screen.
     @SuppressLint("GestureBackNavigation")
     @Deprecated("Deprecated in Java")
-    override fun onBackPressed() = move.back()
+    override fun onBackPressed() = back()
 }
 
 /** How long after the home screen is back its window has its own animations again, in ms: Android's transition starts well within it. */
