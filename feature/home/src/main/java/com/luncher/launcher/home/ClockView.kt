@@ -1,11 +1,13 @@
 package com.luncher.launcher.home
 
 import android.content.Context
+import android.graphics.Typeface
 import android.text.format.DateFormat
 import android.util.AttributeSet
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import com.luncher.domain.appearance.TextStyle
 import com.luncher.domain.clock.Clock
 import com.luncher.domain.clock.ClockReading
 import com.luncher.domain.layout.TopBarItem
@@ -58,6 +60,31 @@ internal class ClockView(context: Context, attrs: AttributeSet?) : ViewGroup(con
         time = findViewById(R.id.home_time)
         date = findViewById(R.id.home_date)
     }
+
+    /** How the time's letters are drawn. */
+    var timeStyle: TextStyle = TextStyle.NORMAL
+        set(value) {
+            if (field == value) return
+            field = value
+            time.typeface = value.typeface
+            time.requestLayout()
+        }
+
+    /** How the date's letters are drawn. */
+    var dateStyle: TextStyle = TextStyle.NORMAL
+        set(value) {
+            if (field == value) return
+            field = value
+            date.typeface = value.typeface
+            date.requestLayout()
+        }
+
+    private val TextStyle.typeface: Typeface
+        get() = when (this) {
+            TextStyle.NORMAL -> Typeface.DEFAULT
+            TextStyle.BOLD -> Typeface.DEFAULT_BOLD
+            TextStyle.LIGHT -> Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
+        }
 
     /**
      * Shows the time and the date that are among [items], in their order, at the view's left or

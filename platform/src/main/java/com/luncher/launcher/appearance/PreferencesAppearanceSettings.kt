@@ -80,6 +80,8 @@ class PreferencesAppearanceSettings(context: Context) : AppearanceSettings {
         AppearanceOption.AppName -> "tile_app_name"
         AppearanceOption.ClockSide -> "clock_side"
         AppearanceOption.TimeSide -> "time_side"
+        AppearanceOption.TimeStyle -> "time_style"
+        AppearanceOption.DateStyle -> "date_style"
         AppearanceOption.ShowTime -> "show_time"
         AppearanceOption.ShowDate -> "show_date"
         AppearanceOption.AccentColor -> "theme_accent"

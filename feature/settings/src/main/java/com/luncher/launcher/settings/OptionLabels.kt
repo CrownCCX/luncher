@@ -68,6 +68,8 @@ internal object AppearanceLabels : OptionLabels<Appearance, AppearanceOption<*>>
         AppearanceOption.CornerRadius -> R.string.settings_appearance_corner_radius
         AppearanceOption.FocusFrame -> R.string.settings_appearance_focus_frame
         AppearanceOption.AppName -> R.string.settings_appearance_app_name
+        AppearanceOption.TimeStyle -> R.string.settings_appearance_time_style
+        AppearanceOption.DateStyle -> R.string.settings_appearance_date_style
         AppearanceOption.ShowTime -> R.string.settings_appearance_time
         AppearanceOption.ShowDate -> R.string.settings_appearance_date
         AppearanceOption.ClockSide -> R.string.settings_appearance_clock_side
@@ -90,6 +92,8 @@ internal object AppearanceLabels : OptionLabels<Appearance, AppearanceOption<*>>
         }
         AppearanceOption.FocusFrame -> context.getString(onOff(AppearanceOption.FocusFrame.get(model)))
         AppearanceOption.AppName -> context.getString(appName(AppearanceOption.AppName.get(model)))
+        AppearanceOption.TimeStyle -> context.getString(textStyle(AppearanceOption.TimeStyle.get(model)))
+        AppearanceOption.DateStyle -> context.getString(textStyle(AppearanceOption.DateStyle.get(model)))
         AppearanceOption.ShowTime -> context.getString(shown(AppearanceOption.ShowTime.get(model)))
         AppearanceOption.ShowDate -> context.getString(shown(AppearanceOption.ShowDate.get(model)))
         AppearanceOption.ClockSide -> context.getString(side(AppearanceOption.ClockSide.get(model)))
@@ -203,6 +207,13 @@ private fun horizontal(alignment: HorizontalAlignment): Int = when (alignment) {
 }
 
 private fun onOff(on: Boolean): Int = if (on) R.string.settings_appearance_on else R.string.settings_appearance_off
+
+/** How the time's, or the date's, letters are drawn. */
+private fun textStyle(style: com.luncher.domain.appearance.TextStyle): Int = when (style) {
+    com.luncher.domain.appearance.TextStyle.NORMAL -> R.string.settings_appearance_normal
+    com.luncher.domain.appearance.TextStyle.BOLD -> R.string.settings_appearance_bold
+    com.luncher.domain.appearance.TextStyle.LIGHT -> R.string.settings_appearance_light
+}
 
 private fun shown(shown: Boolean): Int =
     if (shown) R.string.settings_appearance_shown else R.string.settings_appearance_hidden

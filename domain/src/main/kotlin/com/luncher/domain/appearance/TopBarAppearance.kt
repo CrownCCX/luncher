@@ -13,4 +13,8 @@ data class TopBarAppearance(
     val showTime: Boolean = true,
     /** Whether the bar shows the date. */
     val showDate: Boolean = true,
+    /** How the time's letters are drawn. */
+    val timeStyle: TextStyle = TextStyle.NORMAL,
+    /** How the date's letters are drawn. */
+    val dateStyle: TextStyle = TextStyle.NORMAL,
 )
