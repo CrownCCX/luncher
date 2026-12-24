@@ -12,6 +12,11 @@ data class TileGeometry(
      * wider one or at a lower density.
      */
     val tileWidthDp: Int = 154,
+    /**
+     * How many tiles in a row, when the user chose: 0 lets [tileWidthDp] pick how many fit,
+     * as without the option. A chosen number sizes the tiles to it at any width.
+     */
+    val columns: Int = 0,
     /** Between tiles; more than a tile grows when it zooms, so neighbors never overlap. */
     val gapDp: Int = 24,
     /** Where the rows go in the height. */

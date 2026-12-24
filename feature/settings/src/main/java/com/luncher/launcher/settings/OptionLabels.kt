@@ -62,6 +62,7 @@ internal fun topicIcon(topic: AppearanceTopic): Int = when (topic) {
 internal object AppearanceLabels : OptionLabels<Appearance, AppearanceOption<*>> {
 
     override fun label(option: AppearanceOption<*>): Int = when (option) {
+        AppearanceOption.Columns -> R.string.settings_appearance_columns
         AppearanceOption.VerticalAlignment -> R.string.settings_appearance_vertical_alignment
         AppearanceOption.HorizontalAlignment -> R.string.settings_appearance_horizontal_alignment
         AppearanceOption.FullBottomRow -> R.string.settings_appearance_full_bottom_row
@@ -81,6 +82,7 @@ internal object AppearanceLabels : OptionLabels<Appearance, AppearanceOption<*>>
     }
 
     override fun value(option: AppearanceOption<*>, model: Appearance, context: Context): String = when (option) {
+        AppearanceOption.Columns -> columns(AppearanceOption.Columns.get(model), context)
         AppearanceOption.VerticalAlignment -> context.getString(vertical(AppearanceOption.VerticalAlignment.get(model)))
         AppearanceOption.HorizontalAlignment -> context.getString(horizontal(AppearanceOption.HorizontalAlignment.get(model)))
         AppearanceOption.FullBottomRow -> context.getString(onOff(AppearanceOption.FullBottomRow.get(model)))
@@ -180,6 +182,10 @@ private fun blur(blur: Blur): Int = when (blur) {
     Blur.MEDIUM -> R.string.settings_appearance_medium
     Blur.STRONG -> R.string.settings_appearance_strong
 }
+
+/** The tiles per row, [AppearanceOption.Columns]'s values: 0 is the tile width's choice. */
+private fun columns(count: Int, context: Context): String =
+    if (count == 0) context.getString(R.string.settings_appearance_columns_auto) else count.toString()
 
 /** The dim's percentages, [AppearanceOption.BackgroundDim]'s values, said as Blur's are. */
 private fun dim(percent: Int): Int = when (percent) {

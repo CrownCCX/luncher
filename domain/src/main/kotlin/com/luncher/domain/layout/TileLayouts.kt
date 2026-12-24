@@ -30,6 +30,10 @@ class TileLayouts(geometry: TileGeometry, pixelsPerDp: Float, nameHeight: Int = 
     }
 
     private val tileWidth: Int = (geometry.tileWidthDp * pixelsPerDp).roundToInt()
+
+    /** How many tiles in a row, when the user chose one; 0 lets the tile width pick. */
+    private val columns: Int = geometry.columns
+
     private val vertical = geometry.verticalAlignment
     private val horizontal = geometry.horizontalAlignment
     private val shortRowFirst = vertical != VerticalAlignment.TOP && geometry.fullBottomRow
@@ -52,7 +56,9 @@ class TileLayouts(geometry: TileGeometry, pixelsPerDp: Float, nameHeight: Int = 
 
     private fun grid(tileCount: Int, width: Int, height: Int, vertical: VerticalAlignment) =
         TileGrid(
-            tileCount, TileGrid.columnsFor(width, tileWidth, gap), width, gap,
+            tileCount,
+            if (columns > 0) columns else TileGrid.columnsFor(width, tileWidth, gap),
+            width, gap,
             horizontal, shortRowFirst, height, vertical, nameRoom,
         )
 }
