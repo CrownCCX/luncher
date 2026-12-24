@@ -24,6 +24,7 @@ class AppearanceOptionsTest {
                 AppearanceOption.FullBottomRow,
                 AppearanceOption.CornerRadius,
                 AppearanceOption.FocusFrame,
+                AppearanceOption.FocusZoom,
                 AppearanceOption.AppName,
             ),
             catalog.groups[0].options,

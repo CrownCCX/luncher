@@ -68,6 +68,7 @@ internal object AppearanceLabels : OptionLabels<Appearance, AppearanceOption<*>>
         AppearanceOption.FullBottomRow -> R.string.settings_appearance_full_bottom_row
         AppearanceOption.CornerRadius -> R.string.settings_appearance_corner_radius
         AppearanceOption.FocusFrame -> R.string.settings_appearance_focus_frame
+        AppearanceOption.FocusZoom -> R.string.settings_appearance_focus_zoom
         AppearanceOption.AppName -> R.string.settings_appearance_app_name
         AppearanceOption.ClockSize -> R.string.settings_appearance_clock_size
         AppearanceOption.ShowTime -> R.string.settings_appearance_time
@@ -91,6 +92,7 @@ internal object AppearanceLabels : OptionLabels<Appearance, AppearanceOption<*>>
             Corners.Pill -> context.getString(R.string.settings_appearance_pill)
         }
         AppearanceOption.FocusFrame -> context.getString(onOff(AppearanceOption.FocusFrame.get(model)))
+        AppearanceOption.FocusZoom -> context.getString(focusZoom(AppearanceOption.FocusZoom.get(model)))
         AppearanceOption.AppName -> context.getString(appName(AppearanceOption.AppName.get(model)))
         AppearanceOption.ClockSize -> context.getString(clockSize(AppearanceOption.ClockSize.get(model)))
         AppearanceOption.ShowTime -> context.getString(shown(AppearanceOption.ShowTime.get(model)))
@@ -191,6 +193,13 @@ private fun dim(percent: Int): Int = when (percent) {
     40 -> R.string.settings_appearance_dim_medium
     60 -> R.string.settings_appearance_dim_strong
     else -> error("No label for a dim of $percent %")
+}
+
+/** How much the focused tile grows. */
+private fun focusZoom(zoom: com.luncher.domain.appearance.FocusZoom): Int = when (zoom) {
+    com.luncher.domain.appearance.FocusZoom.OFF -> R.string.settings_appearance_off
+    com.luncher.domain.appearance.FocusZoom.SUBTLE -> R.string.settings_appearance_subtle
+    com.luncher.domain.appearance.FocusZoom.NORMAL -> R.string.settings_appearance_normal
 }
 
 private fun vertical(alignment: VerticalAlignment): Int = when (alignment) {

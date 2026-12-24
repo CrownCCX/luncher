@@ -12,4 +12,6 @@ data class TileStyle(
      * casts a soft shadow, as if lifted off the screen. It zooms as much either way.
      */
     val focusFrame: Boolean = true,
+    /** How much the focused tile grows; [FocusZoom.NORMAL] is as it was. */
+    val focusZoom: FocusZoom = FocusZoom.NORMAL,
 )

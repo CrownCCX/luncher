@@ -74,6 +74,14 @@ sealed interface AppearanceOption<T> : Option<Appearance, AppearanceContext, T> 
             model.copy(tileStyle = model.tileStyle.copy(focusFrame = value))
     }
 
+    /** How much the focused tile grows. */
+    data object FocusZoom : AppearanceOption<com.luncher.domain.appearance.FocusZoom> {
+        override val values: List<com.luncher.domain.appearance.FocusZoom> = com.luncher.domain.appearance.FocusZoom.entries
+        override fun get(model: Appearance) = model.tileStyle.focusZoom
+        override fun set(model: Appearance, value: com.luncher.domain.appearance.FocusZoom) =
+            model.copy(tileStyle = model.tileStyle.copy(focusZoom = value))
+    }
+
     /** Whether the app names show below the tiles: never, the focused one's, or every one. */
     data object AppName : AppearanceOption<Name> {
         override val values: List<Name> = Name.entries

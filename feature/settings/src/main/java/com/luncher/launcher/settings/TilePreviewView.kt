@@ -31,7 +31,7 @@ import com.luncher.domain.jobs.LatestRequest
 import com.luncher.domain.layout.TilePlace
 import com.luncher.domain.layout.TileSize
 import com.luncher.domain.wallpaper.Wallpaper
-import com.luncher.launcher.ui.FOCUSED_TILE_ZOOM
+import com.luncher.domain.appearance.FocusZoom
 import com.luncher.launcher.ui.ScreenSize
 import com.luncher.launcher.ui.TileFrost
 import com.luncher.launcher.ui.TilePainter
@@ -196,10 +196,13 @@ internal class TilePreviewView(context: Context, attrs: AttributeSet?) : ViewGro
      * The preview's shape: two panels side by side, each the focused tile, zoomed, with [room]
      * around it, at the home tile's size, and [gap] between them.
      */
+    /** The preview's focused tile zoom, from the appearance. */
+    private val focusZoomScale: Float get() = appearance?.tileStyle?.focusZoom?.scale ?: FocusZoom.NORMAL.scale
+
     fun shape(): ScreenSize {
         val size = context.homeTileSize(appearance?.tileGeometry ?: return ScreenSize(2, 1))
-        val panelWidth = (size.width * FOCUSED_TILE_ZOOM).roundToInt() + 2 * room
-        val panelHeight = (size.height * FOCUSED_TILE_ZOOM).roundToInt() + 2 * room
+        val panelWidth = (size.width * focusZoomScale).roundToInt() + 2 * room
+        val panelHeight = (size.height * focusZoomScale).roundToInt() + 2 * room
         return ScreenSize(2 * panelWidth + gap, panelHeight)
     }
 
@@ -233,8 +236,8 @@ internal class TilePreviewView(context: Context, attrs: AttributeSet?) : ViewGro
      * the tile is off the panel's middle, where it is against the wallpaper.
      */
     private fun placeCrop(panelWidth: Int, panelHeight: Int) {
-        val zoomedWidth = tileSize.width * FOCUSED_TILE_ZOOM
-        val zoomedHeight = tileSize.height * FOCUSED_TILE_ZOOM
+        val zoomedWidth = tileSize.width * focusZoomScale
+        val zoomedHeight = tileSize.height * focusZoomScale
         scale = if (zoomedWidth <= 0f || panelWidth <= 0 || panelHeight <= 0) {
             1f
         } else {
@@ -402,7 +405,7 @@ internal class TilePreviewView(context: Context, attrs: AttributeSet?) : ViewGro
     private inner class Tile(private val focused: Boolean) : View(context) {
 
         /** Its zoom on the home screen. */
-        val zoom = if (focused) FOCUSED_TILE_ZOOM else 1f
+        val zoom = if (focused) focusZoomScale else 1f
 
         init {
             // The lifted tile's shadow, from the outline the home screen's tiles cast it from.
