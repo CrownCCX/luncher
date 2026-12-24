@@ -95,10 +95,21 @@ class PackageManagerInstalledAppsTest {
     }
 
     @Test
-    fun `leaves out apps that only have a phone launcher entry`() {
+    fun `lists apps that only have a phone launcher entry`() {
         val phoneOnly = install("com.example.phone", "com.example.phone.Main", Intent.CATEGORY_LAUNCHER)
 
-        assertFalse(phoneOnly in tvApps())
+        assertTrue(phoneOnly in tvApps())
+    }
+
+    @Test
+    fun `a package with both entries lists only its TV entry`() {
+        val tv = install("com.example.both", "com.example.both.Tv", Intent.CATEGORY_LEANBACK_LAUNCHER)
+        val phone = install("com.example.both", "com.example.both.Phone", Intent.CATEGORY_LAUNCHER)
+
+        val apps = tvApps()
+
+        assertTrue(tv in apps)
+        assertFalse(phone in apps)
     }
 
     @Test
