@@ -79,6 +79,7 @@ class PreferencesAppearanceSettings(context: Context) : AppearanceSettings {
         AppearanceOption.FocusFrame -> "tile_focus_frame"
         AppearanceOption.AppName -> "tile_app_name"
         AppearanceOption.Columns -> "tile_columns"
+        AppearanceOption.TileWidth -> "tile_width"
         AppearanceOption.ClockSide -> "clock_side"
         AppearanceOption.TimeSide -> "time_side"
         AppearanceOption.ShowTime -> "show_time"

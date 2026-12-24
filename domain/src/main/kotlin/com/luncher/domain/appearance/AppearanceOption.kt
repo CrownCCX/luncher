@@ -57,6 +57,15 @@ sealed interface AppearanceOption<T> : Option<Appearance, AppearanceContext, T> 
             model.copy(tileGeometry = model.tileGeometry.copy(columns = value))
     }
 
+    /** About how wide a tile is, in dp: how many fit in a row follows, unless Columns was chosen. */
+    data object TileWidth : AppearanceOption<Int> {
+        override val values: List<Int> = listOf(110, 130, 154, 180, 210)
+        override fun get(model: Appearance) = model.tileGeometry.tileWidthDp
+        override fun set(model: Appearance, value: Int) =
+            model.copy(tileGeometry = model.tileGeometry.copy(tileWidthDp = value))
+        override fun appliesTo(model: Appearance, context: AppearanceContext) = model.tileGeometry.columns == 0
+    }
+
     /** With the rows centered or at the bottom, whether the bottom row is always full. */
     data object FullBottomRow : AppearanceOption<Boolean> {
         override val values: List<Boolean> = listOf(false, true)
