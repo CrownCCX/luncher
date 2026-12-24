@@ -6,6 +6,7 @@ import android.util.AttributeSet
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import com.luncher.domain.appearance.ClockSize
 import com.luncher.domain.clock.Clock
 import com.luncher.domain.clock.ClockReading
 import com.luncher.domain.layout.TopBarItem
@@ -58,6 +59,30 @@ internal class ClockView(context: Context, attrs: AttributeSet?) : ViewGroup(con
         time = findViewById(R.id.home_time)
         date = findViewById(R.id.home_date)
     }
+
+    /** How large the time and the date are, against their sizes in the layout. */
+    var clockSize: ClockSize = ClockSize.NORMAL
+        set(value) {
+            if (field == value) return
+            field = value
+            time.textSize = value.timeSp
+            date.textSize = value.dateSp
+            requestLayout()
+        }
+
+    private val ClockSize.timeSp: Float
+        get() = when (this) {
+            ClockSize.SMALL -> SMALL_TIME_SP
+            ClockSize.NORMAL -> NORMAL_TIME_SP
+            ClockSize.LARGE -> LARGE_TIME_SP
+        }
+
+    private val ClockSize.dateSp: Float
+        get() = when (this) {
+            ClockSize.SMALL -> SMALL_DATE_SP
+            ClockSize.NORMAL -> NORMAL_DATE_SP
+            ClockSize.LARGE -> LARGE_DATE_SP
+        }
 
     /**
      * Shows the time and the date that are among [items], in their order, at the view's left or
@@ -153,6 +178,14 @@ internal class ClockView(context: Context, attrs: AttributeSet?) : ViewGroup(con
     // Skeletons: which fields to show. The language decides their order and punctuation.
     private companion object {
         const val TIME_24_HOUR = "Hm"
+
+        // The time's and the date's sizes in sp, matching home_time_text and home_date_text.
+        const val SMALL_TIME_SP = 32f
+        const val NORMAL_TIME_SP = 40f
+        const val LARGE_TIME_SP = 52f
+        const val SMALL_DATE_SP = 16f
+        const val NORMAL_DATE_SP = 20f
+        const val LARGE_DATE_SP = 26f
         const val TIME_12_HOUR = "hm"
         const val DATE = "EEEEdMMMM"
     }

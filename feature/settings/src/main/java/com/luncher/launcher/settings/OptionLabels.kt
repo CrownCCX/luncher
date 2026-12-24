@@ -2,6 +2,7 @@ package com.luncher.launcher.settings
 
 import android.content.Context
 import com.luncher.domain.appearance.AccentColor
+import com.luncher.domain.appearance.ClockSize as ClockSz
 import com.luncher.domain.appearance.AppName
 import com.luncher.domain.appearance.Appearance
 import com.luncher.domain.appearance.AppearanceOption
@@ -68,6 +69,7 @@ internal object AppearanceLabels : OptionLabels<Appearance, AppearanceOption<*>>
         AppearanceOption.CornerRadius -> R.string.settings_appearance_corner_radius
         AppearanceOption.FocusFrame -> R.string.settings_appearance_focus_frame
         AppearanceOption.AppName -> R.string.settings_appearance_app_name
+        AppearanceOption.ClockSize -> R.string.settings_appearance_clock_size
         AppearanceOption.ShowTime -> R.string.settings_appearance_time
         AppearanceOption.ShowDate -> R.string.settings_appearance_date
         AppearanceOption.ClockSide -> R.string.settings_appearance_clock_side
@@ -90,6 +92,7 @@ internal object AppearanceLabels : OptionLabels<Appearance, AppearanceOption<*>>
         }
         AppearanceOption.FocusFrame -> context.getString(onOff(AppearanceOption.FocusFrame.get(model)))
         AppearanceOption.AppName -> context.getString(appName(AppearanceOption.AppName.get(model)))
+        AppearanceOption.ClockSize -> context.getString(clockSize(AppearanceOption.ClockSize.get(model)))
         AppearanceOption.ShowTime -> context.getString(shown(AppearanceOption.ShowTime.get(model)))
         AppearanceOption.ShowDate -> context.getString(shown(AppearanceOption.ShowDate.get(model)))
         AppearanceOption.ClockSide -> context.getString(side(AppearanceOption.ClockSide.get(model)))
@@ -210,6 +213,13 @@ private fun shown(shown: Boolean): Int =
 private fun side(side: Side): Int = when (side) {
     Side.LEFT -> R.string.settings_appearance_left
     Side.RIGHT -> R.string.settings_appearance_right
+}
+
+/** How large the time and the date are. */
+private fun clockSize(size: ClockSz): Int = when (size) {
+    ClockSz.SMALL -> R.string.settings_appearance_small
+    ClockSz.NORMAL -> R.string.settings_appearance_normal
+    ClockSz.LARGE -> R.string.settings_appearance_large
 }
 
 /** The time's side of the date, as the order the two read in, left to right. */

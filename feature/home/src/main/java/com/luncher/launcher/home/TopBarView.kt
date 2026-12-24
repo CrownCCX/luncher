@@ -39,6 +39,7 @@ internal class TopBarView(context: Context, attrs: AttributeSet?) : LinearLayout
     }
 
     private fun arrange() {
+        clock.clockSize = appearance.clockSize
         val layout = topBarLayout(appearance)
         val settingsAtLeft = TopBarItem.SETTINGS in layout.left
         // The clock fills the rest of the bar, even with nothing in it, so the gear stays at its edge.

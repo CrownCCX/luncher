@@ -82,6 +82,15 @@ sealed interface AppearanceOption<T> : Option<Appearance, AppearanceContext, T> 
             model.copy(tileGeometry = model.tileGeometry.copy(appName = value))
     }
 
+    /** How large the time and the date are. */
+    data object ClockSize : AppearanceOption<com.luncher.domain.appearance.ClockSize> {
+        override val values: List<com.luncher.domain.appearance.ClockSize> = com.luncher.domain.appearance.ClockSize.entries
+        override fun get(model: Appearance) = model.topBar.clockSize
+        override fun set(model: Appearance, value: com.luncher.domain.appearance.ClockSize) =
+            model.copy(topBar = model.topBar.copy(clockSize = value))
+        override fun appliesTo(model: Appearance, context: AppearanceContext) = model.topBar.showTime || model.topBar.showDate
+    }
+
     /** Whether the top bar shows the time. */
     data object ShowTime : AppearanceOption<Boolean> {
         override val values: List<Boolean> = listOf(true, false)

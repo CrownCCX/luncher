@@ -13,4 +13,6 @@ data class TopBarAppearance(
     val showTime: Boolean = true,
     /** Whether the bar shows the date. */
     val showDate: Boolean = true,
+    /** How large the time and the date are. */
+    val clockSize: ClockSize = ClockSize.NORMAL,
 )

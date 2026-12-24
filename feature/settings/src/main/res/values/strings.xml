@@ -54,6 +54,10 @@
     <string name="settings_appearance_always">Always</string>
     <!-- An option: whether the top bar shows the time of day. -->
     <string name="settings_appearance_time">Time</string>
+    <string name="settings_appearance_clock_size">Size</string>
+    <string name="settings_appearance_small">Small</string>
+    <string name="settings_appearance_normal">Normal</string>
+    <string name="settings_appearance_large">Large</string>
     <!-- An option: whether the top bar shows the date. -->
     <string name="settings_appearance_date">Date</string>
     <!-- Values of the two options above. -->
