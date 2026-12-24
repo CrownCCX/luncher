@@ -31,6 +31,7 @@ fun appearanceOptions(): AppearanceOptions =
                 AppearanceTopic.TILES,
                 listOf(
                     AppearanceOption.Columns,
+                    AppearanceOption.TileWidth,
                     AppearanceOption.VerticalAlignment,
                     AppearanceOption.HorizontalAlignment,
                     AppearanceOption.FullBottomRow,

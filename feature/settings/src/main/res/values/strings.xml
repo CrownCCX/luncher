@@ -27,6 +27,8 @@
          bar. Its values are Top, Center and Bottom. -->
     <string name="settings_appearance_vertical_alignment">Vertical alignment</string>
     <string name="settings_appearance_columns">Columns</string>
+    <string name="settings_appearance_tile_size">Tile size</string>
+    <string name="settings_appearance_tile_size_value"><xliff:g id="width" example="154">%1$d</xliff:g> dp</string>
     <string name="settings_appearance_columns_auto">Automatic</string>
     <!-- Its values. -->
     <string name="settings_appearance_top">Top</string>

@@ -64,6 +64,7 @@ internal object AppearanceLabels : OptionLabels<Appearance, AppearanceOption<*>>
 
     override fun label(option: AppearanceOption<*>): Int = when (option) {
         AppearanceOption.Columns -> R.string.settings_appearance_columns
+        AppearanceOption.TileWidth -> R.string.settings_appearance_tile_size
         AppearanceOption.VerticalAlignment -> R.string.settings_appearance_vertical_alignment
         AppearanceOption.HorizontalAlignment -> R.string.settings_appearance_horizontal_alignment
         AppearanceOption.FullBottomRow -> R.string.settings_appearance_full_bottom_row
@@ -88,6 +89,7 @@ internal object AppearanceLabels : OptionLabels<Appearance, AppearanceOption<*>>
 
     override fun value(option: AppearanceOption<*>, model: Appearance, context: Context): String = when (option) {
         AppearanceOption.Columns -> columns(AppearanceOption.Columns.get(model), context)
+        AppearanceOption.TileWidth -> context.getString(R.string.settings_appearance_tile_size_value, AppearanceOption.TileWidth.get(model))
         AppearanceOption.VerticalAlignment -> context.getString(vertical(AppearanceOption.VerticalAlignment.get(model)))
         AppearanceOption.HorizontalAlignment -> context.getString(horizontal(AppearanceOption.HorizontalAlignment.get(model)))
         AppearanceOption.FullBottomRow -> context.getString(onOff(AppearanceOption.FullBottomRow.get(model)))

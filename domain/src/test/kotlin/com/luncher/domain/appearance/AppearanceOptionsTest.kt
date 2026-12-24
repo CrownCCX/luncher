@@ -20,6 +20,7 @@ class AppearanceOptionsTest {
         assertEquals(
             listOf(
                 AppearanceOption.Columns,
+                AppearanceOption.TileWidth,
                 AppearanceOption.VerticalAlignment,
                 AppearanceOption.HorizontalAlignment,
                 AppearanceOption.FullBottomRow,
