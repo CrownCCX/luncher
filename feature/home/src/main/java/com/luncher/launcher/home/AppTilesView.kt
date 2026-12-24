@@ -98,6 +98,7 @@ internal class AppTilesView(context: Context, attrs: AttributeSet?) : ViewGroup(
             field = value
             paints.corners = value.corners
             paints.framed = value.focusFrame
+            paints.focusZoom = value.focusZoom
             for (i in 0 until childCount) (getChildAt(i) as AppTileView).restyle()
         }
 

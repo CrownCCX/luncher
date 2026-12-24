@@ -1,6 +1,10 @@
 package com.luncher.launcher.home
 
+import android.animation.Animator
 import android.animation.AnimatorInflater
+import android.animation.AnimatorSet
+import android.animation.ObjectAnimator
+import android.animation.StateListAnimator
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
@@ -19,7 +23,6 @@ import com.luncher.domain.apps.PreparedTileImages
 import com.luncher.domain.apps.bannerFor
 import com.luncher.domain.layout.PixelBounds
 import com.luncher.domain.layout.TileSize
-import com.luncher.launcher.ui.FOCUSED_TILE_ZOOM
 import com.luncher.launcher.ui.OkHold
 import com.luncher.launcher.ui.TileParts
 import com.luncher.launcher.ui.TilePainter
@@ -116,8 +119,8 @@ internal class AppTileView(
             if (field == value) return
             field = value
             val zoom = when {
-                value -> HELD_ZOOM
-                isFocused -> FOCUSED_ZOOM   // as the focus animator leaves it
+                value -> focusedZoom()
+                isFocused -> focusedZoom()   // as the focus animator leaves it
                 else -> 1f
             }
             animate().scaleX(zoom).scaleY(zoom)
@@ -208,15 +211,39 @@ internal class AppTileView(
      * picture casts its own shadow; else zooming it only. A new one puts the tile at once where
      * it has it.
      */
+    private fun focusedZoom(): Float = paints.focusZoom.scale
+
+    /** The focused tile's zoom animator, built for [paints]' zoom: as home_tile_lift.xml, with its values. */
+    private fun zoomAnimator(lift: Boolean): StateListAnimator {
+        fun scale(to: Float) = ObjectAnimator.ofFloat(this, View.SCALE_X, to).apply {
+            duration = resources.getInteger(android.R.integer.config_shortAnimTime).toLong()
+            interpolator = android.view.animation.DecelerateInterpolator()
+        }
+        fun scaleY(to: Float) = ObjectAnimator.ofFloat(this, View.SCALE_Y, to).apply {
+            duration = resources.getInteger(android.R.integer.config_shortAnimTime).toLong()
+            interpolator = android.view.animation.DecelerateInterpolator()
+        }
+        fun pair(to: Float): AnimatorSet = AnimatorSet().apply { playTogether(scale(to), scaleY(to)) }
+        val focused = focusedZoom()
+        val pressedTo = (focused + 1f) / 2f
+        fun pressedPair(to: Float): AnimatorSet {
+            val sx = ObjectAnimator.ofFloat(this, View.SCALE_X, to).apply { duration = 80L }
+            val sy = ObjectAnimator.ofFloat(this, View.SCALE_Y, to).apply { duration = 80L }
+            return AnimatorSet().apply { playTogether(sx, sy) }
+        }
+        val animator = StateListAnimator()
+        animator.addState(intArrayOf(android.R.attr.state_pressed, android.R.attr.state_focused), pressedPair(pressedTo))
+        animator.addState(intArrayOf(android.R.attr.state_focused), pair(focused))
+        animator.addState(intArrayOf(), pair(1f))
+        return animator
+    }
+
     private fun chooseAnimator() {
         val lift = !paints.framed && parts?.castsOutlineShadow != false
-        if (lift == lifts) return
+        if (lift == lifts && stateListAnimator != null) return
         lifts = lift
         translationZ = 0f   // the zoom alone doesn't lift, so it wouldn't bring the tile down
-        stateListAnimator = AnimatorInflater.loadStateListAnimator(
-            context,
-            if (lift) R.animator.home_tile_lift else R.animator.home_tile_focus,
-        )
+        stateListAnimator = zoomAnimator(lift)
         jumpDrawablesToCurrentState()
     }
 
@@ -319,20 +346,14 @@ internal class AppTileView(
         val left = location[0] + this.left - parent.scrollX
         val top = location[1] + this.top - parent.scrollY
         // Zoomed around its middle, where the state animator's zoom leaves the pivot.
-        val grownX = (width * (FOCUSED_ZOOM - 1) / 2).toInt()
-        val grownY = (height * (FOCUSED_ZOOM - 1) / 2).toInt()
+        val grownX = (width * (focusedZoom() - 1) / 2).toInt()
+        val grownY = (height * (focusedZoom() - 1) / 2).toInt()
         val bottom = if (paints.showsNames) top + height + paints.nameHeight else top + height + grownY
         return PixelBounds(left - grownX, top - grownY, left + width + grownX, bottom)
     }
 
     companion object {
-        /** The focused tile's zoom, framed (home_tile_focus.xml) or lifted (home_tile_lift.xml): :ui's. */
-        const val FOCUSED_ZOOM = FOCUSED_TILE_ZOOM
-
-        /** A held tile's zoom, while the user moves its app: the focused one's. */
-        const val HELD_ZOOM = FOCUSED_ZOOM
-
-        /** The most a tile grows, focused or held. */
-        const val LARGEST_ZOOM = FOCUSED_ZOOM
+        /** The zoom's most, at the default style: for the name room's worst case. */
+        const val LARGEST_ZOOM = 1.15f
     }
 }

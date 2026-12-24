@@ -27,7 +27,7 @@ import com.luncher.domain.pictures.PictureImages
 import com.luncher.domain.wallpaper.Wallpaper
 import com.luncher.domain.wallpaper.WallpaperDrawing
 import com.luncher.domain.wallpaper.wallpaperDrawing
-import com.luncher.launcher.ui.FOCUSED_TILE_ZOOM
+import com.luncher.domain.appearance.FocusZoom
 import com.luncher.launcher.ui.TileName
 import com.luncher.launcher.ui.WallpaperOutline
 import com.luncher.launcher.ui.color
@@ -225,9 +225,12 @@ internal class AppearancePreviewView(context: Context, attrs: AttributeSet?) : V
     private val nameRoom: Float
     private val nameGap: Float
 
+    /** The preview's focused tile zoom, from the appearance. */
+    private val focusZoomScale: Float get() = appearance.tileStyle.focusZoom.scale
+
     init {
         val tileName = TileName(context)
-        nameRoom = tileName.roomDp(FOCUS_ZOOM)
+        nameRoom = tileName.roomDp(FocusZoom.NORMAL.scale)
         nameGap = tileName.gapDp
     }
     private val blockOutlinePaint = stroke(outline.color).apply { strokeJoin = Paint.Join.ROUND }
@@ -289,7 +292,7 @@ internal class AppearancePreviewView(context: Context, attrs: AttributeSet?) : V
         // Zoomed, as the home screen's focused tile, its name with it.
         val focused = tiles[FOCUSED]
         canvas.save()
-        canvas.scale(FOCUS_ZOOM, FOCUS_ZOOM, focused.centerX(), focused.centerY())
+        canvas.scale(focusZoomScale, focusZoomScale, focused.centerX(), focused.centerY())
         if (lifted) {
             for (layer in shadows) canvas.drawPath(layer, shadowPaint)
             drawTile(canvas, focused)
@@ -442,8 +445,8 @@ internal class AppearancePreviewView(context: Context, attrs: AttributeSet?) : V
         const val TILES_TOP = PADDING_TOP + BAR_HEIGHT + 24
         const val TILES = 7
         const val FOCUSED = 0
-        /** The focused tile's zoom, framed or lifted, the home screen's largest (:ui's). */
-        const val FOCUS_ZOOM = FOCUSED_TILE_ZOOM
+        /** The focused tile's zoom at the default style, framed or lifted. */
+        const val FOCUS_ZOOM = 1.15f
         /**
          * A lifted tile's shadow: its layers, how much wider and lower each is than the last, in dp,
          * and each one's darkness. They overlap, so it's darkest at the tile, about 40 %, and fades

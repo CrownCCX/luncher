@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewOutlineProvider
 import com.luncher.domain.appearance.AppName
 import com.luncher.domain.appearance.Corners
+import com.luncher.domain.appearance.FocusZoom
 import com.luncher.domain.appearance.TileGeometry
 import com.luncher.domain.appearance.TileStyle
 import com.luncher.launcher.ui.TileName
@@ -30,6 +31,9 @@ internal class TilePaints(context: Context) {
 
     /** Whether the focused tile is framed, else lifted, from the home screen's style. */
     var framed: Boolean = TileStyle().focusFrame
+
+    /** How much the focused tile grows, from the home screen's style. */
+    var focusZoom: FocusZoom = TileStyle().focusZoom
 
     /**
      * Which tiles show their app's name below them, from the home screen's geometry: none, the
@@ -60,7 +64,7 @@ internal class TilePaints(context: Context) {
      * ([com.luncher.domain.layout.TileLayouts]). What the zoom adds above the name, the gap
      * between the rows already has room for.
      */
-    val nameHeight: Int = name.room(AppTileView.LARGEST_ZOOM)
+    val nameHeight: Int = name.room(TileStyle().focusZoom.scale)
 
     /**
      * The shape a lifted tile's shadow takes: the tile's, with its corners, as the painter gives it
